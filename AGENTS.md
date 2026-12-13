@@ -403,10 +403,11 @@ one-argument-per-line formatting.
 
 ## Scope in this repository
 
-Never restyle `vendor/**` (also reached through the `slinky-*` symlinks) or
-`generated/**`; regenerate `generated/` instead (README.md, steps 1 and 2).
-Files derived from upstream (those with a SchedMD SPDX header) keep the
-upstream layout, so that their diff against upstream stays small. Where a
-file or block uses another indentation width, edits match the enclosing
-block, and each +4 above counts as one level of that width. Convert a
-whole file only in a dedicated formatting commit.
+Never restyle `vendor/**`, externally-sourced libraries (including those
+reachable via symlinks into `vendor/**`) `generated/**`, or `standalone/**`;
+regenerate `generated/` and `standalone/` instead (or any other generated
+artefacts). Files derived from upstream keep the upstream layout, so that their
+diff against upstream stays small. Where a file or block uses another
+indentation width, edits match the enclosing block, and each +4 above counts as
+one level of that width. Convert a whole file only in a dedicated formatting
+commit.
